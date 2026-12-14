@@ -266,7 +266,22 @@
   const rsvpConfHeading = document.getElementById("rsvpConfHeading");
   const rsvpConfSummary = document.getElementById("rsvpConfSummary");
   const editRsvpBtn = document.getElementById("editRsvpBtn");
+  const whatsappRetryLink = document.getElementById("whatsappRetryLink");
+  const WHATSAPP_NUMBER = "917558956223";
   const STORAGE_KEY = "merwin_christoy_rsvp_v1";
+
+  function buildWhatsAppUrl(data) {
+    const lines = [
+      "*Wedding RSVP — Merwin & Christoy (04 Jan 2027)*",
+      `Name: ${data.name}`,
+      `Status: ${data.attendance}`,
+      `Guests: ${data.guests}`,
+    ];
+    if (data.message) {
+      lines.push(`Wishes: ${data.message}`);
+    }
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+  }
 
   function showConfirmation(data) {
     if (!rsvpForm || !rsvpConfirmation) return;
@@ -283,6 +298,10 @@
 
     const noteText = data.message ? ` “${data.message}”` : "";
     rsvpConfSummary.textContent = `${statusText}${noteText}`;
+
+    if (whatsappRetryLink) {
+      whatsappRetryLink.href = buildWhatsAppUrl(data);
+    }
   }
 
   try {
@@ -325,7 +344,9 @@
         // Ignore storage quota errors
       }
 
+      const waUrl = buildWhatsAppUrl(payload);
       showConfirmation(payload);
+      window.open(waUrl, "_blank", "noopener,noreferrer");
     });
   }
 
