@@ -1,8 +1,15 @@
 /* ============================================================
-   Merwin & Christoy Wedding Invitation — Interactions
+   Merwin & Christoy Wedding Invitation — Interactions & Motion
    ============================================================ */
 
-(function () {
+(async function () {
+  let motion = null;
+  try {
+    motion = await import("https://cdn.jsdelivr.net/npm/motion@11/+esm");
+  } catch {
+    motion = null;
+  }
+
   const overlay = document.getElementById("loadingOverlay");
   const touchBtn = document.getElementById("touchStart");
   const hero = document.querySelector(".hero");
@@ -190,7 +197,7 @@
   }
 
   /* ------------------------------------------------------------
-     Pre-Entry Splash Reveal
+     Pre-Entry Splash Reveal (with Framer Motion spring stagger)
      ------------------------------------------------------------ */
   function openInvitation() {
     if (!overlay || overlay.classList.contains("hidden")) return;
@@ -199,6 +206,19 @@
     hero.classList.add("hero-animated");
     musicBtn.classList.add("visible");
     startMusic();
+
+    if (motion && motion.animate && motion.stagger) {
+      const heroItems = document.querySelectorAll(".hero-names .fade-in-up");
+      motion.animate(
+        heroItems,
+        { opacity: [0, 1], y: [26, 0], scale: [0.95, 1] },
+        {
+          duration: 0.9,
+          delay: motion.stagger(0.14),
+          easing: [0.22, 1, 0.36, 1],
+        }
+      );
+    }
 
     window.setTimeout(() => {
       if (overlay.parentNode) {
@@ -212,10 +232,56 @@
   }
 
   /* ------------------------------------------------------------
-     Scroll Reveal (IntersectionObserver)
+     Scroll Reveal (Framer Motion inView + IntersectionObserver fallback)
      ------------------------------------------------------------ */
   const revealElements = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
+  if (motion && motion.inView && motion.animate) {
+    revealElements.forEach((el) => {
+      motion.inView(
+        el,
+        () => {
+          el.classList.add("active");
+          motion.animate(
+            el,
+            { opacity: [0, 1], y: [36, 0] },
+            { duration: 0.85, easing: [0.22, 1, 0.36, 1] }
+          );
+        },
+        { amount: 0.15 }
+      );
+    });
+
+    // Spring stagger on Event oval cards & Countdown cards when visible
+    const eventGrid = document.querySelector(".event-cards-grid");
+    if (eventGrid) {
+      motion.inView(
+        eventGrid,
+        () => {
+          motion.animate(
+            eventGrid.querySelectorAll(".event-oval-card"),
+            { opacity: [0, 1], y: [32, 0], scale: [0.96, 1] },
+            { duration: 0.8, delay: motion.stagger(0.16), easing: [0.22, 1, 0.36, 1] }
+          );
+        },
+        { amount: 0.2 }
+      );
+    }
+
+    const cdDisplay = document.querySelector(".countdown-display");
+    if (cdDisplay) {
+      motion.inView(
+        cdDisplay,
+        () => {
+          motion.animate(
+            cdDisplay.querySelectorAll(".cd-unit"),
+            { opacity: [0, 1], y: [20, 0], scale: [0.92, 1] },
+            { duration: 0.65, delay: motion.stagger(0.09), easing: [0.22, 1, 0.36, 1] }
+          );
+        },
+        { amount: 0.25 }
+      );
+    }
+  } else if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
