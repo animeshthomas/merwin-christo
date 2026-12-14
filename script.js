@@ -300,7 +300,7 @@
 
   function buildWhatsAppUrl(data) {
     const lines = [
-      "*Wedding RSVP — Merwin & Christoy (04 Jan 2027)*",
+      "Wedding RSVP - Merwin & Christoy (04 Jan 2027)",
       `Name: ${data.name}`,
       `Status: ${data.attendance}`,
       `Guests: ${data.guests}`,
@@ -308,7 +308,9 @@
     if (data.message) {
       lines.push(`Wishes: ${data.message}`);
     }
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+    return `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(
+      lines.join("\n")
+    )}`;
   }
 
   function showConfirmation(data) {
