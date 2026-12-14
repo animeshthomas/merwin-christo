@@ -14,75 +14,95 @@
 
   /* ------------------------------------------------------------
      Wedding Background Music (uses assets/music.mp3 if present,
-     with a rich Canon-inspired Web Audio harp/piano fallback)
+     with a classical Pachelbel's Canon in D piano/harp fallback)
      ------------------------------------------------------------ */
   let audioCtx = null;
   let masterGain = null;
+  let reverbGain = null;
   let isPlaying = false;
   let melodyTimer = null;
   let mp3Audio = null;
   let useMp3 = false;
 
-  // Canon-in-D inspired romantic arpeggio progression (frequencies in Hz)
-  const canonBars = [
-    [293.66, 440.0, 587.33, 739.99, 587.33, 440.0], // D major
-    [220.0, 329.63, 440.0, 554.37, 440.0, 329.63],  // A major
-    [246.94, 369.99, 493.88, 587.33, 493.88, 369.99], // B minor
-    [185.0, 277.18, 369.99, 440.0, 369.99, 277.18], // F# minor
-    [196.0, 293.66, 392.0, 493.88, 392.0, 293.66],  // G major
-    [146.83, 220.0, 293.66, 369.99, 293.66, 220.0], // D major (low)
-    [196.0, 293.66, 392.0, 493.88, 392.0, 293.66],  // G major
-    [220.0, 329.63, 440.0, 554.37, 440.0, 329.63],  // A major
+  // Pachelbel's Canon in D — 8-bar classical progression with melody, harmony & bass
+  const canonSequence = [
+    { bass: 146.83, arp: [220.0, 293.66, 369.99], melody: [739.99, 587.33] }, // D: F#5, D5
+    { bass: 110.0,  arp: [220.0, 277.18, 329.63], melody: [659.25, 554.37] }, // A: E5, C#5
+    { bass: 123.47, arp: [246.94, 293.66, 369.99], melody: [587.33, 493.88] }, // Bm: D5, B4
+    { bass: 92.5,   arp: [185.0, 220.0, 277.18],  melody: [554.37, 440.0] },  // F#m: C#5, A4
+    { bass: 98.0,   arp: [196.0, 246.94, 293.66], melody: [493.88, 392.0] },  // G: B4, G4
+    { bass: 73.42,  arp: [146.83, 220.0, 293.66], melody: [440.0, 369.99] },  // D: A4, F#4
+    { bass: 98.0,   arp: [196.0, 246.94, 293.66], melody: [493.88, 587.33] }, // G: B4, D5
+    { bass: 110.0,  arp: [220.0, 277.18, 329.63], melody: [554.37, 659.25] }, // A: C#5, E5
+    // Second 8-bar variation with flowing classical eighth-note melody
+    { bass: 146.83, arp: [220.0, 293.66, 369.99], melody: [587.33, 739.99, 880.0, 739.99] },
+    { bass: 110.0,  arp: [220.0, 277.18, 329.63], melody: [659.25, 554.37, 659.25, 880.0] },
+    { bass: 123.47, arp: [246.94, 293.66, 369.99], melody: [739.99, 587.33, 493.88, 587.33] },
+    { bass: 92.5,   arp: [185.0, 220.0, 277.18],  melody: [554.37, 440.0, 554.37, 659.25] },
+    { bass: 98.0,   arp: [196.0, 246.94, 293.66], melody: [587.33, 493.88, 392.0, 493.88] },
+    { bass: 73.42,  arp: [146.83, 220.0, 293.66], melody: [440.0, 369.99, 440.0, 587.33] },
+    { bass: 98.0,   arp: [196.0, 246.94, 293.66], melody: [493.88, 587.33, 659.25, 739.99] },
+    { bass: 110.0,  arp: [220.0, 277.18, 329.63], melody: [659.25, 554.37, 440.0, 554.37] },
   ];
   let barIndex = 0;
 
+  function playPianoNote(freq, startTime, duration, volume) {
+    if (!audioCtx || !masterGain) return;
+    const fundamental = audioCtx.createOscillator();
+    const harmonic = audioCtx.createOscillator();
+    const filter = audioCtx.createBiquadFilter();
+    const gain = audioCtx.createGain();
+
+    fundamental.type = "triangle";
+    fundamental.frequency.value = freq;
+    harmonic.type = "sine";
+    harmonic.frequency.value = freq * 2;
+
+    const harmonicGain = audioCtx.createGain();
+    harmonicGain.gain.value = 0.18;
+
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(2200, startTime);
+    filter.frequency.exponentialRampToValueAtTime(900, startTime + duration);
+
+    gain.gain.setValueAtTime(0.0001, startTime);
+    gain.gain.linearRampToValueAtTime(volume, startTime + 0.025);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+    fundamental.connect(filter);
+    harmonic.connect(harmonicGain);
+    harmonicGain.connect(filter);
+    filter.connect(gain);
+
+    gain.connect(masterGain);
+    if (reverbGain) gain.connect(reverbGain);
+
+    fundamental.start(startTime);
+    harmonic.start(startTime);
+    fundamental.stop(startTime + duration + 0.05);
+    harmonic.stop(startTime + duration + 0.05);
+  }
+
   function playCanonBar() {
     if (!audioCtx || !masterGain || !isPlaying) return;
-    const notes = canonBars[barIndex % canonBars.length];
+    const bar = canonSequence[barIndex % canonSequence.length];
     barIndex += 1;
 
-    // Warm sustained bass note
-    const bassOsc = audioCtx.createOscillator();
-    const bassGain = audioCtx.createGain();
-    bassOsc.type = "sine";
-    bassOsc.frequency.value = notes[0] * 0.5;
     const now = audioCtx.currentTime;
-    bassGain.gain.setValueAtTime(0.0001, now);
-    bassGain.gain.linearRampToValueAtTime(0.11, now + 0.12);
-    bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.85);
-    bassOsc.connect(bassGain);
-    bassGain.connect(masterGain);
-    bassOsc.start(now);
-    bassOsc.stop(now + 2.9);
+    const barDuration = 2.4;
 
-    // Gentle harp/piano arpeggio notes
-    notes.forEach((freq, idx) => {
-      const osc = audioCtx.createOscillator();
-      const overtone = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
+    // Warm classical bass note
+    playPianoNote(bar.bass, now, barDuration, 0.14);
 
-      osc.type = "triangle";
-      osc.frequency.value = freq;
-      overtone.type = "sine";
-      overtone.frequency.value = freq * 2;
+    // Gentle broken-chord accompaniment
+    bar.arp.forEach((freq, idx) => {
+      playPianoNote(freq, now + idx * 0.55, 1.5, 0.075);
+    });
 
-      const overtoneGain = audioCtx.createGain();
-      overtoneGain.gain.value = 0.2;
-
-      const t = now + idx * 0.42;
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.linearRampToValueAtTime(0.12, t + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.9);
-
-      osc.connect(gain);
-      overtone.connect(overtoneGain);
-      overtoneGain.connect(gain);
-      gain.connect(masterGain);
-
-      osc.start(t);
-      overtone.start(t);
-      osc.stop(t + 1.95);
-      overtone.stop(t + 1.95);
+    // Expressive upper melody notes
+    const step = barDuration / bar.melody.length;
+    bar.melody.forEach((freq, idx) => {
+      playPianoNote(freq, now + idx * step, step * 1.15, 0.13);
     });
   }
 
@@ -95,6 +115,14 @@
       masterGain = audioCtx.createGain();
       masterGain.gain.value = 0.65;
       masterGain.connect(audioCtx.destination);
+
+      // Subtle warm hall delay/reverb
+      const delay = audioCtx.createDelay();
+      delay.delayTime.value = 0.28;
+      reverbGain = audioCtx.createGain();
+      reverbGain.gain.value = 0.22;
+      reverbGain.connect(delay);
+      delay.connect(masterGain);
     }
     if (audioCtx.state === "suspended") {
       audioCtx.resume();
@@ -104,7 +132,7 @@
     musicIcon.textContent = "❚❚";
     playCanonBar();
     if (melodyTimer) window.clearInterval(melodyTimer);
-    melodyTimer = window.setInterval(playCanonBar, 2650);
+    melodyTimer = window.setInterval(playCanonBar, 2400);
   }
 
   function startMusic() {
