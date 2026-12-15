@@ -229,14 +229,8 @@ body.locked {
     url("assets/venue-bg.jpg");
   background-position: top center;
   background-repeat: no-repeat;
-  background-size: 185% auto;
+  background-size: 100% auto;
   pointer-events: none;
-}
-
-@media (min-width: 900px) {
-  .page-wrap::before {
-    background-size: 100% auto;
-  }
 }
 
 .page-wrap > * {
