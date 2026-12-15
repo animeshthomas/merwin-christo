@@ -329,14 +329,13 @@ body.locked {
   flex-direction: column;
   align-items: center;
   gap: 0.45rem;
-  padding: 1.5rem 1.75rem;
-  max-width: 94vw;
-  border-radius: 48px;
+  padding: 2.5rem 2.75rem;
+  max-width: 96vw;
   background: radial-gradient(
-    ellipse at center,
-    rgba(255, 248, 238, 0.66) 0%,
-    rgba(255, 248, 238, 0.35) 52%,
-    rgba(255, 248, 238, 0) 78%
+    closest-side,
+    rgba(255, 248, 238, 0.74) 0%,
+    rgba(255, 248, 238, 0.42) 55%,
+    rgba(255, 248, 238, 0) 100%
   );
 }
 
