@@ -22,7 +22,12 @@
     ? "Christoy Rajan & Merwin Thomas"
     : "Merwin Thomas & Christoy Rajan";
   const COUPLE_SLUG = isChristoyFirst ? "christoy-merwin" : "merwin-christoy";
-  const STORAGE_KEY = isChristoyFirst ? "christoy_merwin_rsvp_v1" : "merwin_christoy_rsvp_v1";
+  const PAGE_ID = document.body.dataset.pageId || COUPLE_SLUG;
+  const PAGE_LABEL = document.body.dataset.pageLabel || "Wedding";
+  const WHATSAPP_NUMBER = document.body.dataset.whatsapp || "917558956223";
+  const COUNTDOWN_ISO = document.body.dataset.countdownTarget || "2027-01-04T11:30:00+05:30";
+  const DATE_TEXT = document.body.dataset.dateText || "04 January 2027";
+  const STORAGE_KEY = `rsvp_${PAGE_ID}_v1`;
 
   // Lock scroll until the guest taps "Touch Here"
   document.body.classList.add("locked");
@@ -317,9 +322,9 @@
   }
 
   /* ------------------------------------------------------------
-     Live Countdown to 04 January 2027, 11:30 AM IST (+05:30)
+     Live Countdown to Event Start IST (+05:30)
      ------------------------------------------------------------ */
-  const targetDate = new Date("2027-01-04T11:30:00+05:30").getTime();
+  const targetDate = new Date(COUNTDOWN_ISO).getTime();
   const daysEl = document.getElementById("days");
   const hoursEl = document.getElementById("hours");
   const minutesEl = document.getElementById("minutes");
@@ -375,11 +380,13 @@
   const rsvpConfSummary = document.getElementById("rsvpConfSummary");
   const editRsvpBtn = document.getElementById("editRsvpBtn");
   const whatsappRetryLink = document.getElementById("whatsappRetryLink");
-  const WHATSAPP_NUMBER = "917558956223";
+  if (whatsappRetryLink) {
+    whatsappRetryLink.href = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}`;
+  }
 
   function buildWhatsAppUrl(data) {
     const lines = [
-      `Wedding RSVP - ${COUPLE_SHORT} (04 Jan 2027)`,
+      `RSVP (${PAGE_LABEL}) - ${COUPLE_SHORT}`,
       `Name: ${data.name}`,
       `Status: ${data.attendance}`,
       `Guests: ${data.guests}`,
@@ -402,8 +409,8 @@
       data.attendance === "Attending"
         ? `We look forward to seeing you (${data.guests} ${
             data.guests === "1" ? "Guest" : "Guests"
-          }) on 04 January 2027.`
-        : `We will miss you on 04 January 2027, and thank you for your wishes.`;
+          }) on ${DATE_TEXT}.`
+        : `We will miss you on ${DATE_TEXT}, and thank you for your wishes.`;
 
     const noteText = data.message ? ` “${data.message}”` : "";
     rsvpConfSummary.textContent = `${statusText}${noteText}`;
@@ -527,23 +534,35 @@
   );
 
   /* ------------------------------------------------------------
-     Add to Calendar (.ics download for 04 Jan 2027, 11:30 AM IST)
+     Add to Calendar (.ics download for single or multi-event cards)
      ------------------------------------------------------------ */
-  const addToCalendarBtn = document.getElementById("addToCalendarBtn");
-  if (addToCalendarBtn) {
-    addToCalendarBtn.addEventListener("click", () => {
+  const calendarButtons = document.querySelectorAll(".eoc-calendar-btn");
+  calendarButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const title = btn.dataset.icsTitle || `${COUPLE_FULL} Wedding`;
+      const start = btn.dataset.icsStart || "20270104T060000Z";
+      const end = btn.dataset.icsEnd || "20270104T090000Z";
+      const location =
+        btn.dataset.icsLocation ||
+        "St. Stephen's Orthodox Cathedral, Makkamkunnu, Pathanamthitta, Kerala 689645";
+      const desc =
+        btn.dataset.icsDesc ||
+        `Join us to celebrate the marriage of ${COUPLE_FULL}. Directions: https://maps.app.goo.gl/my2oY9Dnv9CZ7yjR8?g_st=ic`;
+      const filename = btn.dataset.icsFilename || `${COUPLE_SLUG}-wedding.ics`;
+      const uid = `${PAGE_ID}-${start}@wedding`;
+
       const icsContent = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
         `PRODID:-//${COUPLE_SHORT}//Wedding Invitation//EN`,
         "BEGIN:VEVENT",
-        `UID:${COUPLE_SLUG}-20270104@wedding`,
+        `UID:${uid}`,
         "DTSTAMP:20261214T133000Z",
-        "DTSTART:20270104T060000Z",
-        "DTEND:20270104T090000Z",
-        `SUMMARY:${COUPLE_FULL} Wedding`,
-        `DESCRIPTION:Join us to celebrate the marriage of ${COUPLE_FULL}. Directions: https://maps.app.goo.gl/3DPQafKjc6cyyvpG8`,
-        "LOCATION:St. Stephen's Orthodox Cathedral, Makkamkunnu, Mannaramala, Pathanamthitta, Kerala 689645",
+        `DTSTART:${start}`,
+        `DTEND:${end}`,
+        `SUMMARY:${title}`,
+        `DESCRIPTION:${desc}`,
+        `LOCATION:${location}`,
         "END:VEVENT",
         "END:VCALENDAR",
       ].join("\r\n");
@@ -552,16 +571,16 @@
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `${COUPLE_SLUG}-wedding.ics`;
+      link.download = filename;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
 
-      addToCalendarBtn.textContent = "✓ CALENDAR SAVED";
+      btn.textContent = "✓ CALENDAR SAVED";
       window.setTimeout(() => {
-        addToCalendarBtn.textContent = "+ ADD TO CALENDAR";
+        btn.textContent = "+ ADD TO CALENDAR";
       }, 2500);
     });
-  }
+  });
 })();

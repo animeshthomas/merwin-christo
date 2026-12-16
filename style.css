@@ -551,7 +551,7 @@ body.locked {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  max-width: 960px;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
@@ -566,9 +566,9 @@ body.locked {
 
 .event-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(275px, 340px));
+  grid-template-columns: repeat(auto-fit, minmax(265px, 325px));
   justify-content: center;
-  gap: 2rem;
+  gap: 1.75rem;
   width: 100%;
 }
 
