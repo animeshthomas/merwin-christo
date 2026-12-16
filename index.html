@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Merwin &amp; Christoy | Wedding Invitation</title>
-  <meta name="description" content="We cordially invite you to the wedding celebration of Merwin Thomas &amp; Christoy Rajan on 04 January 2027 at 11:30 AM." />
+  <meta name="description" content="We cordially invite you to the wedding celebration of Merwin Thomas &amp; Christoy Rajan on 04 January 2027." />
   <meta property="og:title" content="Merwin &amp; Christoy | Wedding Invitation" />
-  <meta property="og:description" content="Join us to celebrate the wedding of Merwin Thomas &amp; Christoy Rajan on 04 January 2027 at 11:30 AM at St. Stephen's Orthodox Cathedral, Pathanamthitta." />
+  <meta property="og:description" content="Join us to celebrate the wedding of Merwin Thomas &amp; Christoy Rajan on 04 January 2027 at St. Stephen's Orthodox Cathedral, Pathanamthitta." />
   <meta property="og:type" content="website" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Pre-Entry Wax-Seal Splash Overlay -->
+  <!-- Pre-Entry Splash Overlay -->
   <div id="loadingOverlay" class="loading-overlay" role="dialog" aria-modal="true" aria-label="Wedding Invitation Entrance">
     <div class="loading-content">
       <div class="splash-crest" aria-hidden="true">M &amp; C</div>
@@ -34,15 +34,6 @@
   <!-- Floating Golden Bokeh & Petals -->
   <div id="ambientParticles" class="ambient-particles" aria-hidden="true"></div>
 
-  <!-- Floating Glass Navigation Pill -->
-  <nav id="floatingNav" class="floating-nav" aria-label="Section Navigation">
-    <a href="#homeSection" class="fnav-link active">Home</a>
-    <a href="#scheduleSection" class="fnav-link">Schedule</a>
-    <a href="#eventsSection" class="fnav-link">Venue</a>
-    <a href="#storySection" class="fnav-link">Couple</a>
-    <a href="#rsvpSection" class="fnav-link">RSVP</a>
-  </nav>
-
   <!-- Floating Music Toggle -->
   <button
     id="musicToggle"
@@ -55,319 +46,271 @@
   </button>
 
   <main class="page-wrap" id="pageWrap">
-    <!-- Section 1: Twilight Cathedral Arch Hero -->
-    <section class="hero" id="homeSection" data-nav-section aria-label="Couple Introduction">
-      <div class="hero-shell">
-        <div class="hero-church-arch fade-in-up delay-100">
-          <div class="hero-church-inner">
-            <img
-              src="assets/venue-bg.jpg"
-              alt="St. Stephen's Orthodox Cathedral, Pathanamthitta"
-              class="hero-church-img"
-            />
-            <span class="hero-church-badge">St. Stephen's Orthodox Cathedral</span>
-          </div>
+    <!-- Section 1: Hero -->
+    <section class="hero" aria-label="Couple Introduction">
+      <div class="hero-names" id="heroNames">
+        <!-- M & C Monogram Crest -->
+        <div class="monogram-crest fade-in-up delay-100" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="crest-svg">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.55" />
+            <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.7" />
+            <path d="M22 60 C22 38, 38 22, 60 22" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.5" />
+            <path d="M98 60 C98 82, 82 98, 60 98" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.5" />
+          </svg>
+          <span class="crest-letters">M &amp; C</span>
         </div>
 
-        <div class="hero-names" id="heroNames">
-          <div class="monogram-crest fade-in-up delay-100" aria-hidden="true">
-            <svg viewBox="0 0 120 120" class="crest-svg">
-              <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.55" />
-              <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.7" />
-              <path d="M22 60 C22 38, 38 22, 60 22" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.5" />
-              <path d="M98 60 C98 82, 82 98, 60 98" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.5" />
-            </svg>
-            <span class="crest-letters">M &amp; C</span>
+        <p class="hero-bismillah fade-in-up delay-100">WE ARE GETTING MARRIED</p>
+        <h1 class="hero-name fade-in-up delay-300">MERWIN</h1>
+        <p class="hero-weds fade-in-up delay-500">and</p>
+        <h1 class="hero-name fade-in-up delay-700">CHRISTOY</h1>
+
+        <div class="botanical-divider fade-in-up delay-900" aria-hidden="true">
+          <svg viewBox="0 0 220 24" class="divider-svg">
+            <line x1="10" y1="12" x2="88" y2="12" stroke="currentColor" stroke-width="0.9" opacity="0.6" />
+            <path d="M96 12 Q103 4 110 12 Q103 20 96 12 Z" fill="none" stroke="currentColor" stroke-width="1" />
+            <circle cx="110" cy="12" r="2.2" fill="currentColor" />
+            <path d="M124 12 Q117 4 110 12 Q117 20 124 12 Z" fill="none" stroke="currentColor" stroke-width="1" />
+            <line x1="132" y1="12" x2="210" y2="12" stroke="currentColor" stroke-width="0.9" opacity="0.6" />
+          </svg>
+        </div>
+
+        <p class="hero-date fade-in-up delay-900">04 - JANUARY - 2027</p>
+      </div>
+    </section>
+
+    <!-- Section 2: Blessings & Formal Invitation -->
+    <div class="invite-band">
+      <section class="invite-section reveal" aria-label="Formal Invitation">
+        <p class="invite-body">
+          With the blessings of<br />
+          <span>our beloved parents &amp; families</span>
+        </p>
+        <div class="botanical-divider" aria-hidden="true">
+          <svg viewBox="0 0 220 24" class="divider-svg">
+            <line x1="15" y1="12" x2="92" y2="12" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
+            <path d="M100 12 Q105 6 110 12 Q105 18 100 12 Z" fill="none" stroke="currentColor" stroke-width="1" />
+            <circle cx="110" cy="12" r="2" fill="currentColor" />
+            <path d="M120 12 Q115 6 110 12 Q115 18 120 12 Z" fill="none" stroke="currentColor" stroke-width="1" />
+            <line x1="128" y1="12" x2="205" y2="12" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
+          </svg>
+        </div>
+        <p class="invite-title">INVITE</p>
+        <p class="invite-body">You to join us in the wedding celebrations of</p>
+        <h2 class="invite-name">MERWIN THOMAS</h2>
+        <p class="invite-amp">&amp;</p>
+        <h2 class="invite-name">CHRISTOY RAJAN</h2>
+      </section>
+    </div>
+
+    <!-- Section 3 & 4: Midnight Events + Countdown -->
+    <div class="midnight-showcase">
+      <!-- Section 3: The Events & Directions -->
+      <section class="event-section reveal delay-1" aria-label="Wedding Event and Directions">
+      <p class="event-section-title">T H E &nbsp; E V E N T S</p>
+
+      <div class="event-cards-grid">
+        <!-- Card 1: Marriage -->
+        <article class="event-oval-card">
+          <span class="eoc-label">MARRIAGE</span>
+          <span class="eoc-date">04</span>
+          <span class="eoc-month">JANUARY 2027</span>
+          <div class="eoc-divider" aria-hidden="true"></div>
+          <span class="eoc-time">11:30 AM</span>
+          <h3 class="eoc-venue">St. Stephen's Orthodox Cathedral</h3>
+          <p class="eoc-location">Pathanamthitta, Kerala</p>
+          <a
+            class="eoc-map"
+            href="https://maps.app.goo.gl/3DPQafKjc6cyyvpG8"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            SEE THE ROUTE →
+          </a>
+          <button type="button" id="addToCalendarBtn" class="eoc-calendar-btn">
+            + ADD TO CALENDAR
+          </button>
+        </article>
+
+        <!-- Card 2: Venue & Directions -->
+        <article class="event-oval-card">
+          <span class="eoc-label">DIRECTIONS</span>
+          <span class="eoc-pin" aria-hidden="true">✦</span>
+          <span class="eoc-month">CATHEDRAL VENUE</span>
+          <div class="eoc-divider" aria-hidden="true"></div>
+          <h3 class="eoc-venue">Makkamkunnu, Mannaramala</h3>
+          <p class="eoc-location">Pathanamthitta, Kerala 689645</p>
+          <a
+            class="eoc-map eoc-map-btn"
+            href="https://maps.app.goo.gl/3DPQafKjc6cyyvpG8"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            OPEN GOOGLE MAPS →
+          </a>
+          <button type="button" id="toggleMapBtn" class="eoc-map-preview-btn">
+            VIEW MAP PREVIEW
+          </button>
+        </article>
+      </div>
+
+      <!-- Expandable Map Preview -->
+      <div id="mapPreviewWrap" class="map-preview-wrap" hidden>
+        <div class="map-preview-card">
+          <div class="map-preview-header">
+            <span>St. Stephen's Orthodox Cathedral — Makkamkunnu, Pathanamthitta</span>
+            <a
+              href="https://maps.app.goo.gl/3DPQafKjc6cyyvpG8"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Directions ↗
+            </a>
           </div>
-
-          <p class="hero-bismillah fade-in-up delay-100">WE ARE GETTING MARRIED</p>
-          <h1 class="hero-name fade-in-up delay-300">MERWIN</h1>
-          <p class="hero-weds fade-in-up delay-500">and</p>
-          <h1 class="hero-name fade-in-up delay-700">CHRISTOY</h1>
-
-          <div class="botanical-divider fade-in-up delay-900" aria-hidden="true">
-            <svg viewBox="0 0 220 24" class="divider-svg">
-              <line x1="10" y1="12" x2="88" y2="12" stroke="currentColor" stroke-width="0.9" opacity="0.6" />
-              <path d="M96 12 Q103 4 110 12 Q103 20 96 12 Z" fill="none" stroke="currentColor" stroke-width="1" />
-              <circle cx="110" cy="12" r="2.2" fill="currentColor" />
-              <path d="M124 12 Q117 4 110 12 Q117 20 124 12 Z" fill="none" stroke="currentColor" stroke-width="1" />
-              <line x1="132" y1="12" x2="210" y2="12" stroke="currentColor" stroke-width="0.9" opacity="0.6" />
-            </svg>
-          </div>
-
-          <p class="hero-date fade-in-up delay-900">04 · JANUARY · 2027</p>
-          <p class="hero-subline fade-in-up delay-900">11:30 AM · Pathanamthitta, Kerala</p>
-
-          <div class="hero-cta-row fade-in-up delay-900">
-            <a href="#rsvpSection" class="btn-gold">RSVP Now</a>
-            <a href="#eventsSection" class="btn-glass">Venue &amp; Route</a>
-          </div>
+          <iframe
+            title="St. Stephen's Orthodox Cathedral Location Map"
+            src="https://maps.google.com/maps?q=9.2617969,76.779946&z=16&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: Blessings & Order of the Day -->
-    <div class="invite-band" id="scheduleSection" data-nav-section>
-      <div class="invite-grid">
-        <section class="invite-section reveal" aria-label="Formal Invitation">
-          <p class="invite-body">
-            With the blessings of<br />
-            <span>our beloved parents &amp; families</span>
-          </p>
-          <div class="botanical-divider" aria-hidden="true">
-            <svg viewBox="0 0 220 24" class="divider-svg">
-              <line x1="15" y1="12" x2="92" y2="12" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
-              <path d="M100 12 Q105 6 110 12 Q105 18 100 12 Z" fill="none" stroke="currentColor" stroke-width="1" />
-              <circle cx="110" cy="12" r="2" fill="currentColor" />
-              <path d="M120 12 Q115 6 110 12 Q115 18 120 12 Z" fill="none" stroke="currentColor" stroke-width="1" />
-              <line x1="128" y1="12" x2="205" y2="12" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
-            </svg>
-          </div>
-          <p class="invite-title">INVITE</p>
-          <p class="invite-body">You to join us in the wedding celebrations of</p>
-          <h2 class="invite-name">MERWIN THOMAS</h2>
-          <p class="invite-amp">&amp;</p>
-          <h2 class="invite-name">CHRISTOY RAJAN</h2>
-        </section>
-
-        <aside class="timeline-card reveal delay-1" aria-label="Order of Celebration">
-          <p class="timeline-eyebrow">04 JANUARY 2027</p>
-          <h3 class="timeline-heading">Order of Celebration</h3>
-          <div class="schedule-list">
-            <div class="schedule-item">
-              <span class="schedule-time">11:00 AM</span>
-              <h4 class="schedule-title">Arrival &amp; Warm Welcome</h4>
-              <p class="schedule-desc">Gathering of family and loved ones at the cathedral courtyard.</p>
-            </div>
-            <div class="schedule-item">
-              <span class="schedule-time">11:30 AM</span>
-              <h4 class="schedule-title">Holy Matrimony Service</h4>
-              <p class="schedule-desc">Sacred wedding ceremony at St. Stephen's Orthodox Cathedral.</p>
-            </div>
-            <div class="schedule-item">
-              <span class="schedule-time">01:00 PM</span>
-              <h4 class="schedule-title">Blessings &amp; Fellowship</h4>
-              <p class="schedule-desc">Portraits, warm wishes, and celebratory wedding feast.</p>
-            </div>
-          </div>
-        </aside>
+    <!-- Section 4: Countdown -->
+    <section class="countdown-section reveal" aria-label="Wedding Countdown">
+      <h2 class="countdown-title">T H E &nbsp; C O U N T D O W N &nbsp; B E G I N S</h2>
+      <div class="countdown-display" role="timer" aria-live="polite">
+        <div class="cd-unit">
+          <span id="days" class="cd-num">00</span>
+          <span class="cd-label">DAYS</span>
+        </div>
+        <span class="cd-colon" aria-hidden="true">:</span>
+        <div class="cd-unit">
+          <span id="hours" class="cd-num">00</span>
+          <span class="cd-label">HOURS</span>
+        </div>
+        <span class="cd-colon" aria-hidden="true">:</span>
+        <div class="cd-unit">
+          <span id="minutes" class="cd-num">00</span>
+          <span class="cd-label">MINS</span>
+        </div>
+        <span class="cd-colon" aria-hidden="true">:</span>
+        <div class="cd-unit">
+          <span id="seconds" class="cd-num">00</span>
+          <span class="cd-label">SECS</span>
+        </div>
       </div>
+    </section>
     </div>
 
-    <!-- Section 3 & 4: Dusk Cathedral Countdown & Venue Cards -->
-    <div class="midnight-showcase" id="eventsSection" data-nav-section>
-      <!-- Countdown -->
-      <section class="countdown-section reveal" aria-label="Wedding Countdown">
-        <h2 class="countdown-title">T H E &nbsp; C O U N T D O W N &nbsp; B E G I N S</h2>
-        <div class="countdown-display" role="timer" aria-live="polite">
-          <div class="cd-unit">
-            <span id="days" class="cd-num">00</span>
-            <span class="cd-label">DAYS</span>
-          </div>
-          <span class="cd-colon" aria-hidden="true">:</span>
-          <div class="cd-unit">
-            <span id="hours" class="cd-num">00</span>
-            <span class="cd-label">HOURS</span>
-          </div>
-          <span class="cd-colon" aria-hidden="true">:</span>
-          <div class="cd-unit">
-            <span id="minutes" class="cd-num">00</span>
-            <span class="cd-label">MINS</span>
-          </div>
-          <span class="cd-colon" aria-hidden="true">:</span>
-          <div class="cd-unit">
-            <span id="seconds" class="cd-num">00</span>
-            <span class="cd-label">SECS</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- The Events & Directions -->
-      <section class="event-section reveal delay-1" aria-label="Wedding Event and Directions">
-        <p class="event-section-title">T H E &nbsp; E V E N T S &nbsp; &amp; &nbsp; V E N U E</p>
-
-        <div class="event-cards-grid">
-          <article class="event-oval-card">
-            <span class="eoc-label">MARRIAGE</span>
-            <span class="eoc-date">04</span>
-            <span class="eoc-month">JANUARY 2027</span>
-            <div class="eoc-divider" aria-hidden="true"></div>
-            <span class="eoc-time">11:30 AM</span>
-            <h3 class="eoc-venue">St. Stephen's Orthodox Cathedral</h3>
-            <p class="eoc-location">Pathanamthitta, Kerala</p>
-            <a
-              class="eoc-map"
-              href="https://maps.app.goo.gl/3DPQafKjc6cyyvpG8"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              SEE THE ROUTE →
-            </a>
-            <button type="button" id="addToCalendarBtn" class="eoc-calendar-btn">
-              + ADD TO CALENDAR
-            </button>
-          </article>
-
-          <article class="event-oval-card">
-            <span class="eoc-label">DIRECTIONS</span>
-            <span class="eoc-pin" aria-hidden="true">✦</span>
-            <span class="eoc-month">CATHEDRAL VENUE</span>
-            <div class="eoc-divider" aria-hidden="true"></div>
-            <h3 class="eoc-venue">Makkamkunnu, Mannaramala</h3>
-            <p class="eoc-location">Pathanamthitta, Kerala 689645</p>
-            <a
-              class="eoc-map eoc-map-btn"
-              href="https://maps.app.goo.gl/3DPQafKjc6cyyvpG8"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              OPEN GOOGLE MAPS →
-            </a>
-            <button type="button" id="toggleMapBtn" class="eoc-map-preview-btn">
-              VIEW MAP PREVIEW
-            </button>
-          </article>
-        </div>
-
-        <!-- Expandable Map Preview -->
-        <div id="mapPreviewWrap" class="map-preview-wrap" hidden>
-          <div class="map-preview-card">
-            <div class="map-preview-header">
-              <span>St. Stephen's Orthodox Cathedral — Makkamkunnu, Pathanamthitta</span>
-              <a
-                href="https://maps.app.goo.gl/3DPQafKjc6cyyvpG8"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Directions ↗
-              </a>
-            </div>
-            <iframe
-              title="St. Stephen's Orthodox Cathedral Location Map"
-              src="https://maps.google.com/maps?q=9.2617969,76.779946&z=16&output=embed"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-            ></iframe>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- Section 5, 6 & 7: Honeyed Limestone Couple Keepsake, Scripture & RSVP -->
+    <!-- Section 5, 6 & 7: Pearl Ivory Story + RSVP -->
     <div class="pearl-story-band">
-      <section class="couple-story-band" id="storySection" data-nav-section aria-label="Couple Portrait and Scripture">
-        <div class="couple-frame-wrapper reveal">
-          <figure class="couple-frame">
-            <span class="polaroid-tape" aria-hidden="true"></span>
-            <div class="couple-photo-box">
-              <img src="assets/couple.jpg" alt="Merwin &amp; Christoy" class="couple-photo" />
-            </div>
-            <figcaption class="couple-caption">Merwin &amp; Christoy · 04.01.2027</figcaption>
-          </figure>
-        </div>
-
-        <div class="scripture-section reveal" aria-label="Wedding Scripture">
-          <div class="scripture-ornament" aria-hidden="true">✦</div>
-          <p class="scripture-source">Matthew 19:6</p>
-          <blockquote class="scripture-text">
-            “So they are no longer two, but one flesh.<br />
-            Therefore what God has joined together,<br />
-            let no one separate.”
-          </blockquote>
-          <p class="scripture-note">— NIV —</p>
-
-          <div class="story-actions">
-            <button type="button" id="blessingHeartBtn" class="story-pill-btn">
-              ♡ Send Blessings
-            </button>
-            <button type="button" id="shareInviteBtn" class="story-pill-btn">
-              ↗ Share Invitation
-            </button>
+      <!-- Section 5 & 6: Couple Portrait & Scripture -->
+      <section class="couple-story-band" aria-label="Couple Portrait and Scripture">
+      <div class="couple-frame-wrapper reveal">
+        <figure class="couple-frame">
+          <span class="polaroid-tape" aria-hidden="true"></span>
+          <div class="couple-photo-box">
+            <img src="assets/couple.jpg" alt="Merwin &amp; Christoy" class="couple-photo" />
           </div>
+          <figcaption class="couple-caption">Merwin &amp; Christoy · 04.01.2027</figcaption>
+        </figure>
+      </div>
+
+      <div class="scripture-section reveal" aria-label="Wedding Scripture">
+        <div class="scripture-ornament" aria-hidden="true">✦</div>
+        <p class="scripture-source">Matthew 19:6</p>
+        <blockquote class="scripture-text">
+          “So they are no longer two, but one flesh.<br />
+          Therefore what God has joined together,<br />
+          let no one separate.”
+        </blockquote>
+        <p class="scripture-note">— NIV —</p>
+      </div>
+    </section>
+
+    <!-- Section 7: RSVP -->
+    <section class="wishes-section reveal" id="rsvpSection" aria-label="RSVP">
+      <h2>RSVP</h2>
+      <p class="wishes-subtitle">
+        Kindly let us know if you can join us on 04 January 2027.
+      </p>
+
+      <form id="rsvpForm" class="wishes-form" novalidate>
+        <div class="form-group">
+          <label for="rsvpName">YOUR NAME *</label>
+          <input
+            type="text"
+            id="rsvpName"
+            name="name"
+            placeholder="Enter your name"
+            required
+          />
         </div>
-      </section>
 
-      <!-- Section 7: RSVP -->
-      <section class="wishes-section reveal" id="rsvpSection" data-nav-section aria-label="RSVP">
-        <h2>RSVP</h2>
-        <p class="wishes-subtitle">
-          Kindly let us know if you can join us on 04 January 2027 at 11:30 AM.
-        </p>
-
-        <form id="rsvpForm" class="wishes-form" novalidate>
+        <div class="form-row">
           <div class="form-group">
-            <label for="rsvpName">YOUR NAME *</label>
-            <input
-              type="text"
-              id="rsvpName"
-              name="name"
-              placeholder="Enter your name"
-              required
-            />
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label>ATTENDING?</label>
-              <div class="rsvp-pills" role="radiogroup" aria-label="Attendance status">
-                <label class="rsvp-pill">
-                  <input type="radio" name="attendance" value="Attending" checked />
-                  <span>Yes, Attending</span>
-                </label>
-                <label class="rsvp-pill">
-                  <input type="radio" name="attendance" value="Unable to Attend" />
-                  <span>Can't Make It</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="rsvpGuests">GUESTS</label>
-              <select id="rsvpGuests" name="guests">
-                <option value="1" selected>1 Guest</option>
-                <option value="2">2 Guests</option>
-                <option value="3">3 Guests</option>
-                <option value="4+">4+ Guests</option>
-              </select>
+            <label>ATTENDING?</label>
+            <div class="rsvp-pills" role="radiogroup" aria-label="Attendance status">
+              <label class="rsvp-pill">
+                <input type="radio" name="attendance" value="Attending" checked />
+                <span>Yes, Attending</span>
+              </label>
+              <label class="rsvp-pill">
+                <input type="radio" name="attendance" value="Unable to Attend" />
+                <span>Can't Make It</span>
+              </label>
             </div>
           </div>
 
           <div class="form-group">
-            <label for="rsvpMessage">WISHES (OPTIONAL)</label>
-            <textarea
-              id="rsvpMessage"
-              name="message"
-              placeholder="Write a short blessing or note..."
-            ></textarea>
-          </div>
-
-          <div class="wishes-actions">
-            <button type="submit" class="wishes-btn">SEND RSVP</button>
-          </div>
-        </form>
-
-        <!-- RSVP Confirmation Card (hidden until submitted) -->
-        <div id="rsvpConfirmation" class="rsvp-confirmation" hidden>
-          <p class="rsvp-conf-eyebrow">RSVP RECEIVED</p>
-          <h3 id="rsvpConfHeading" class="rsvp-conf-title">Thank you!</h3>
-          <p id="rsvpConfSummary" class="rsvp-conf-summary"></p>
-          <div class="wishes-actions">
-            <a
-              id="whatsappRetryLink"
-              href="https://api.whatsapp.com/send?phone=917558956223"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="wishes-btn"
-              style="text-decoration: none;"
-            >
-              SEND ON WHATSAPP
-            </a>
-            <button type="button" id="editRsvpBtn" class="wishes-btn wishes-btn-secondary">
-              CHANGE RSVP
-            </button>
+            <label for="rsvpGuests">GUESTS</label>
+            <select id="rsvpGuests" name="guests">
+              <option value="1" selected>1 Guest</option>
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4+">4+ Guests</option>
+            </select>
           </div>
         </div>
-      </section>
+
+        <div class="form-group">
+          <label for="rsvpMessage">WISHES (OPTIONAL)</label>
+          <textarea
+            id="rsvpMessage"
+            name="message"
+            placeholder="Write a short blessing or note..."
+          ></textarea>
+        </div>
+
+        <div class="wishes-actions">
+          <button type="submit" class="wishes-btn">SEND RSVP</button>
+        </div>
+      </form>
+
+      <!-- RSVP Confirmation Card (hidden until submitted) -->
+      <div id="rsvpConfirmation" class="rsvp-confirmation" hidden>
+        <p class="rsvp-conf-eyebrow">RSVP RECEIVED</p>
+        <h3 id="rsvpConfHeading" class="rsvp-conf-title">Thank you!</h3>
+        <p id="rsvpConfSummary" class="rsvp-conf-summary"></p>
+        <div class="wishes-actions">
+          <a
+            id="whatsappRetryLink"
+            href="https://api.whatsapp.com/send?phone=917558956223"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="wishes-btn"
+            style="text-decoration: none;"
+          >
+            SEND ON WHATSAPP
+          </a>
+          <button type="button" id="editRsvpBtn" class="wishes-btn wishes-btn-secondary">
+            CHANGE RSVP
+          </button>
+        </div>
+      </div>
+    </section>
     </div>
 
     <!-- Section 8: Message From The Couple -->
@@ -380,7 +323,7 @@
         Your presence is our greatest blessing, and we look forward to sharing this divine moment with you.
         With love and gratitude — Merwin &amp; Christoy.
       </p>
-      <div class="meet-monogram" aria-hidden="true">04 · 01 · 2027 · 11:30 AM</div>
+      <div class="meet-monogram" aria-hidden="true">04 · 01 · 2027</div>
     </section>
   </main>
 
