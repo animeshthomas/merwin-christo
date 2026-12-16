@@ -21,6 +21,8 @@
   <!-- Pre-Entry Splash Overlay -->
   <div id="loadingOverlay" class="loading-overlay" role="dialog" aria-modal="true" aria-label="Wedding Invitation Entrance">
     <div class="loading-content">
+      <div class="splash-crest" aria-hidden="true">M &amp; C</div>
+      <p class="splash-eyebrow">WEDDING INVITATION</p>
       <button id="touchStart" class="touch-box" type="button">Touch Here</button>
       <p class="loading-quote">Two souls, one heart, one beautiful beginning.</p>
     </div>
@@ -79,7 +81,6 @@
 
     <!-- Section 2: Blessings & Formal Invitation -->
     <section class="invite-section reveal" aria-label="Formal Invitation">
-      <p class="hero-scroll-hint">↓ S C R O L L</p>
       <p class="invite-body">
         With the blessings of<br />
         <span>our beloved parents &amp; families</span>
@@ -111,7 +112,7 @@
           <span class="eoc-date">04</span>
           <span class="eoc-month">JANUARY 2027</span>
           <div class="eoc-divider" aria-hidden="true"></div>
-          <span class="eoc-time">11:00 AM</span>
+          <span class="eoc-time">11:30 AM</span>
           <h3 class="eoc-venue">St. Stephen's Orthodox Cathedral</h3>
           <p class="eoc-location">Pathanamthitta, Kerala</p>
           <a
@@ -198,20 +199,28 @@
       </div>
     </section>
 
-    <!-- Section 5: Couple Polaroid Frame -->
-    <div class="couple-frame-wrapper reveal">
-      <img src="assets/couple.jpg" alt="Merwin &amp; Christoy" class="couple-frame" />
-    </div>
+    <!-- Section 5 & 6: Couple Portrait & Scripture -->
+    <section class="couple-story-band" aria-label="Couple Portrait and Scripture">
+      <div class="couple-frame-wrapper reveal">
+        <figure class="couple-frame">
+          <span class="polaroid-tape" aria-hidden="true"></span>
+          <div class="couple-photo-box">
+            <img src="assets/couple.jpg" alt="Merwin &amp; Christoy" class="couple-photo" />
+          </div>
+          <figcaption class="couple-caption">Merwin &amp; Christoy · 04.01.2027</figcaption>
+        </figure>
+      </div>
 
-    <!-- Section 6: Scripture -->
-    <section class="scripture-section reveal" aria-label="Wedding Scripture">
-      <p class="scripture-source">Matthew 19:6 says:</p>
-      <blockquote class="scripture-text">
-        “So they are no longer two, but one flesh.<br />
-        Therefore what God has joined together,<br />
-        let no one separate.”
-      </blockquote>
-      <p class="scripture-note">(NIV)</p>
+      <div class="scripture-section reveal" aria-label="Wedding Scripture">
+        <div class="scripture-ornament" aria-hidden="true">✦</div>
+        <p class="scripture-source">Matthew 19:6</p>
+        <blockquote class="scripture-text">
+          “So they are no longer two, but one flesh.<br />
+          Therefore what God has joined together,<br />
+          let no one separate.”
+        </blockquote>
+        <p class="scripture-note">— NIV —</p>
+      </div>
     </section>
 
     <!-- Section 7: RSVP -->
@@ -306,6 +315,7 @@
         Your presence is our greatest blessing, and we look forward to sharing this divine moment with you.
         With love and gratitude — Merwin &amp; Christoy.
       </p>
+      <div class="meet-monogram" aria-hidden="true">04 · 01 · 2027</div>
     </section>
   </main>
 

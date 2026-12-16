@@ -303,9 +303,9 @@
   }
 
   /* ------------------------------------------------------------
-     Live Countdown to 04 January 2027, 11:00 AM IST (+05:30)
+     Live Countdown to 04 January 2027, 11:30 AM IST (+05:30)
      ------------------------------------------------------------ */
-  const targetDate = new Date("2027-01-04T11:00:00+05:30").getTime();
+  const targetDate = new Date("2027-01-04T11:30:00+05:30").getTime();
   const daysEl = document.getElementById("days");
   const hoursEl = document.getElementById("hours");
   const minutesEl = document.getElementById("minutes");
@@ -496,9 +496,9 @@
     if (coupleFrame) {
       const rect = coupleFrame.getBoundingClientRect();
       const viewCenter = window.innerHeight * 0.5;
-      const offset = (rect.top + rect.height * 0.5 - viewCenter) * 0.04;
-      const clamped = Math.max(-18, Math.min(18, offset));
-      coupleFrame.style.transform = `translateY(${clamped.toFixed(1)}px) rotate(-8deg)`;
+      const offset = (rect.top + rect.height * 0.5 - viewCenter) * 0.035;
+      const clamped = Math.max(-14, Math.min(14, offset));
+      coupleFrame.style.transform = `translateY(${clamped.toFixed(1)}px) rotate(-4deg)`;
     }
   }
 
@@ -514,7 +514,7 @@
   );
 
   /* ------------------------------------------------------------
-     Add to Calendar (.ics download for 04 Jan 2027, 11:00 AM IST)
+     Add to Calendar (.ics download for 04 Jan 2027, 11:30 AM IST)
      ------------------------------------------------------------ */
   const addToCalendarBtn = document.getElementById("addToCalendarBtn");
   if (addToCalendarBtn) {
@@ -526,8 +526,8 @@
         "BEGIN:VEVENT",
         "UID:merwin-christoy-20270104@wedding",
         "DTSTAMP:20261214T133000Z",
-        "DTSTART:20270104T053000Z",
-        "DTEND:20270104T083000Z",
+        "DTSTART:20270104T060000Z",
+        "DTEND:20270104T090000Z",
         "SUMMARY:Merwin Thomas & Christoy Rajan Wedding",
         "DESCRIPTION:Join us to celebrate the marriage of Merwin Thomas & Christoy Rajan. Directions: https://maps.app.goo.gl/3DPQafKjc6cyyvpG8",
         "LOCATION:St. Stephen's Orthodox Cathedral, Makkamkunnu, Mannaramala, Pathanamthitta, Kerala 689645",
