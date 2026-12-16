@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Infant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+Upright:wght@300;400;500;600&family=Great+Vibes&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Infant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="style.css" />
@@ -62,7 +62,7 @@
 
         <p class="hero-bismillah fade-in-up delay-100">WE ARE GETTING MARRIED</p>
         <h1 class="hero-name fade-in-up delay-300">MERWIN</h1>
-        <p class="hero-weds fade-in-up delay-500">AND</p>
+        <p class="hero-weds fade-in-up delay-500">and</p>
         <h1 class="hero-name fade-in-up delay-700">CHRISTOY</h1>
 
         <div class="botanical-divider fade-in-up delay-900" aria-hidden="true">
@@ -80,29 +80,33 @@
     </section>
 
     <!-- Section 2: Blessings & Formal Invitation -->
-    <section class="invite-section reveal" aria-label="Formal Invitation">
-      <p class="invite-body">
-        With the blessings of<br />
-        <span>our beloved parents &amp; families</span>
-      </p>
-      <div class="botanical-divider" aria-hidden="true">
-        <svg viewBox="0 0 220 24" class="divider-svg">
-          <line x1="15" y1="12" x2="92" y2="12" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
-          <path d="M100 12 Q105 6 110 12 Q105 18 100 12 Z" fill="none" stroke="currentColor" stroke-width="1" />
-          <circle cx="110" cy="12" r="2" fill="currentColor" />
-          <path d="M120 12 Q115 6 110 12 Q115 18 120 12 Z" fill="none" stroke="currentColor" stroke-width="1" />
-          <line x1="128" y1="12" x2="205" y2="12" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
-        </svg>
-      </div>
-      <p class="invite-title">INVITE</p>
-      <p class="invite-body">You to join us in the wedding celebrations of</p>
-      <h2 class="invite-name">MERWIN THOMAS</h2>
-      <p class="invite-amp">&amp;</p>
-      <h2 class="invite-name">CHRISTOY RAJAN</h2>
-    </section>
+    <div class="invite-band">
+      <section class="invite-section reveal" aria-label="Formal Invitation">
+        <p class="invite-body">
+          With the blessings of<br />
+          <span>our beloved parents &amp; families</span>
+        </p>
+        <div class="botanical-divider" aria-hidden="true">
+          <svg viewBox="0 0 220 24" class="divider-svg">
+            <line x1="15" y1="12" x2="92" y2="12" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
+            <path d="M100 12 Q105 6 110 12 Q105 18 100 12 Z" fill="none" stroke="currentColor" stroke-width="1" />
+            <circle cx="110" cy="12" r="2" fill="currentColor" />
+            <path d="M120 12 Q115 6 110 12 Q115 18 120 12 Z" fill="none" stroke="currentColor" stroke-width="1" />
+            <line x1="128" y1="12" x2="205" y2="12" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
+          </svg>
+        </div>
+        <p class="invite-title">INVITE</p>
+        <p class="invite-body">You to join us in the wedding celebrations of</p>
+        <h2 class="invite-name">MERWIN THOMAS</h2>
+        <p class="invite-amp">&amp;</p>
+        <h2 class="invite-name">CHRISTOY RAJAN</h2>
+      </section>
+    </div>
 
-    <!-- Section 3: The Events & Directions -->
-    <section class="event-section reveal delay-1" aria-label="Wedding Event and Directions">
+    <!-- Section 3 & 4: Midnight Events + Countdown -->
+    <div class="midnight-showcase">
+      <!-- Section 3: The Events & Directions -->
+      <section class="event-section reveal delay-1" aria-label="Wedding Event and Directions">
       <p class="event-section-title">T H E &nbsp; E V E N T S</p>
 
       <div class="event-cards-grid">
@@ -198,9 +202,12 @@
         </div>
       </div>
     </section>
+    </div>
 
-    <!-- Section 5 & 6: Couple Portrait & Scripture -->
-    <section class="couple-story-band" aria-label="Couple Portrait and Scripture">
+    <!-- Section 5, 6 & 7: Pearl Ivory Story + RSVP -->
+    <div class="pearl-story-band">
+      <!-- Section 5 & 6: Couple Portrait & Scripture -->
+      <section class="couple-story-band" aria-label="Couple Portrait and Scripture">
       <div class="couple-frame-wrapper reveal">
         <figure class="couple-frame">
           <span class="polaroid-tape" aria-hidden="true"></span>
@@ -304,6 +311,7 @@
         </div>
       </div>
     </section>
+    </div>
 
     <!-- Section 8: Message From The Couple -->
     <section class="meet-section reveal" aria-label="Message From The Couple">

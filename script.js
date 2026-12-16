@@ -509,9 +509,9 @@
     if (coupleFrame) {
       const rect = coupleFrame.getBoundingClientRect();
       const viewCenter = window.innerHeight * 0.5;
-      const offset = (rect.top + rect.height * 0.5 - viewCenter) * 0.035;
-      const clamped = Math.max(-14, Math.min(14, offset));
-      coupleFrame.style.transform = `translateY(${clamped.toFixed(1)}px) rotate(-4deg)`;
+      const offset = (rect.top + rect.height * 0.5 - viewCenter) * 0.03;
+      const clamped = Math.max(-12, Math.min(12, offset));
+      coupleFrame.style.transform = `translateY(${clamped.toFixed(1)}px) rotate(-2deg)`;
     }
   }
 
