@@ -15,6 +15,7 @@
   const hero = document.querySelector(".hero");
   const musicBtn = document.getElementById("musicToggle");
   const musicIcon = document.getElementById("musicIcon");
+  const floatingNav = document.getElementById("floatingNav");
 
   const isChristoyFirst = document.body.dataset.coupleOrder === "christoy-first";
   const COUPLE_SHORT = isChristoyFirst ? "Christoy & Merwin" : "Merwin & Christoy";
@@ -145,6 +146,7 @@
 
     isPlaying = true;
     musicIcon.textContent = "❚❚";
+    if (musicBtn) musicBtn.classList.add("playing");
     playCanonBar();
     if (melodyTimer) window.clearInterval(melodyTimer);
     melodyTimer = window.setInterval(playCanonBar, 2400);
@@ -174,6 +176,7 @@
         .then(() => {
           isPlaying = true;
           musicIcon.textContent = "❚❚";
+          if (musicBtn) musicBtn.classList.add("playing");
         })
         .catch(() => startSynthMusic());
     } else {
@@ -183,6 +186,7 @@
           useMp3 = true;
           isPlaying = true;
           musicIcon.textContent = "❚❚";
+          if (musicBtn) musicBtn.classList.add("playing");
         })
         .catch(() => startSynthMusic());
     }
@@ -191,6 +195,7 @@
   function stopMusic() {
     isPlaying = false;
     musicIcon.textContent = "♫";
+    if (musicBtn) musicBtn.classList.remove("playing");
     if (mp3Audio && !mp3Audio.paused) {
       mp3Audio.pause();
     }
@@ -219,6 +224,7 @@
     document.body.classList.remove("locked");
     hero.classList.add("hero-animated");
     musicBtn.classList.add("visible");
+    if (floatingNav) floatingNav.classList.add("visible");
     startMusic();
 
     if (motion && motion.animate && motion.stagger) {
@@ -455,7 +461,74 @@
 
       const waUrl = buildWhatsAppUrl(payload);
       showConfirmation(payload);
+      launchSparkleBurst(rsvpConfirmation, 26);
       window.open(waUrl, "_blank", "noopener,noreferrer");
+    });
+  }
+
+  /* ------------------------------------------------------------
+     Golden Sparkle Burst, Send Blessing & Share Invite
+     ------------------------------------------------------------ */
+  function launchSparkleBurst(targetEl, count = 18) {
+    const rect = targetEl
+      ? targetEl.getBoundingClientRect()
+      : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+    const originX = rect.left + rect.width / 2;
+    const originY = rect.top + Math.min(rect.height / 2, 120);
+    const colors = ["#f8d898", "#e5a961", "#d2912d", "#5276a8", "#fffaf1"];
+
+    for (let i = 0; i < count; i += 1) {
+      const dot = document.createElement("span");
+      dot.className = "sparkle-burst";
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+      const dist = 55 + Math.random() * 110;
+      dot.style.left = `${originX}px`;
+      dot.style.top = `${originY}px`;
+      dot.style.background = colors[i % colors.length];
+      dot.style.setProperty("--tx", `${(Math.cos(angle) * dist).toFixed(1)}px`);
+      dot.style.setProperty("--ty", `${(Math.sin(angle) * dist - 30).toFixed(1)}px`);
+      document.body.appendChild(dot);
+      window.setTimeout(() => {
+        if (dot.parentNode) dot.parentNode.removeChild(dot);
+      }, 1350);
+    }
+  }
+
+  const blessingBtn = document.getElementById("blessingHeartBtn");
+  if (blessingBtn) {
+    blessingBtn.addEventListener("click", () => {
+      blessingBtn.classList.add("blessed");
+      blessingBtn.textContent = "♥ BLESSINGS SENT";
+      launchSparkleBurst(blessingBtn, 18);
+    });
+  }
+
+  const shareBtn = document.getElementById("shareInviteBtn");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", async () => {
+      const shareData = {
+        title: `${COUPLE_SHORT} | Wedding Invitation`,
+        text: `You are warmly invited to celebrate the wedding of ${COUPLE_FULL} on 04 January 2027 at 11:30 AM.`,
+        url: window.location.href,
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch {
+          // Fallback to clipboard
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        const prev = shareBtn.textContent;
+        shareBtn.textContent = "✓ LINK COPIED";
+        window.setTimeout(() => {
+          shareBtn.textContent = prev;
+        }, 2400);
+      } catch {
+        window.prompt("Copy invitation link:", window.location.href);
+      }
     });
   }
 
@@ -511,7 +584,21 @@
       const viewCenter = window.innerHeight * 0.5;
       const offset = (rect.top + rect.height * 0.5 - viewCenter) * 0.03;
       const clamped = Math.max(-12, Math.min(12, offset));
-      coupleFrame.style.transform = `translateY(${clamped.toFixed(1)}px) rotate(-2deg)`;
+      coupleFrame.style.transform = `translateY(${clamped.toFixed(1)}px)`;
+    }
+
+    // Active highlight in floating navigation bar
+    const navLinks = document.querySelectorAll(".fnav-link");
+    if (navLinks.length) {
+      let currentId = "homeSection";
+      document.querySelectorAll("[data-nav-section]").forEach((sec) => {
+        if (sec.getBoundingClientRect().top <= 180) {
+          currentId = sec.id;
+        }
+      });
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+      });
     }
   }
 
