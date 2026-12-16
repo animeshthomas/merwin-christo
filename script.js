@@ -16,6 +16,14 @@
   const musicBtn = document.getElementById("musicToggle");
   const musicIcon = document.getElementById("musicIcon");
 
+  const isChristoyFirst = document.body.dataset.coupleOrder === "christoy-first";
+  const COUPLE_SHORT = isChristoyFirst ? "Christoy & Merwin" : "Merwin & Christoy";
+  const COUPLE_FULL = isChristoyFirst
+    ? "Christoy Rajan & Merwin Thomas"
+    : "Merwin Thomas & Christoy Rajan";
+  const COUPLE_SLUG = isChristoyFirst ? "christoy-merwin" : "merwin-christoy";
+  const STORAGE_KEY = isChristoyFirst ? "christoy_merwin_rsvp_v1" : "merwin_christoy_rsvp_v1";
+
   // Lock scroll until the guest taps "Touch Here"
   document.body.classList.add("locked");
 
@@ -146,7 +154,13 @@
     if (isPlaying) return;
 
     if (!mp3Audio) {
-      mp3Audio = new Audio("assets/music.mp3");
+      let musicUrl = "assets/music.mp3";
+      try {
+        musicUrl = new URL("assets/music.mp3", import.meta.url).href;
+      } catch {
+        musicUrl = "assets/music.mp3";
+      }
+      mp3Audio = new Audio(musicUrl);
       mp3Audio.loop = true;
       mp3Audio.volume = 0.55;
       mp3Audio.addEventListener("canplaythrough", () => {
@@ -362,11 +376,10 @@
   const editRsvpBtn = document.getElementById("editRsvpBtn");
   const whatsappRetryLink = document.getElementById("whatsappRetryLink");
   const WHATSAPP_NUMBER = "917558956223";
-  const STORAGE_KEY = "merwin_christoy_rsvp_v1";
 
   function buildWhatsAppUrl(data) {
     const lines = [
-      "Wedding RSVP - Merwin & Christoy (04 Jan 2027)",
+      `Wedding RSVP - ${COUPLE_SHORT} (04 Jan 2027)`,
       `Name: ${data.name}`,
       `Status: ${data.attendance}`,
       `Guests: ${data.guests}`,
@@ -522,14 +535,14 @@
       const icsContent = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//Merwin & Christoy//Wedding Invitation//EN",
+        `PRODID:-//${COUPLE_SHORT}//Wedding Invitation//EN`,
         "BEGIN:VEVENT",
-        "UID:merwin-christoy-20270104@wedding",
+        `UID:${COUPLE_SLUG}-20270104@wedding`,
         "DTSTAMP:20261214T133000Z",
         "DTSTART:20270104T060000Z",
         "DTEND:20270104T090000Z",
-        "SUMMARY:Merwin Thomas & Christoy Rajan Wedding",
-        "DESCRIPTION:Join us to celebrate the marriage of Merwin Thomas & Christoy Rajan. Directions: https://maps.app.goo.gl/3DPQafKjc6cyyvpG8",
+        `SUMMARY:${COUPLE_FULL} Wedding`,
+        `DESCRIPTION:Join us to celebrate the marriage of ${COUPLE_FULL}. Directions: https://maps.app.goo.gl/3DPQafKjc6cyyvpG8`,
         "LOCATION:St. Stephen's Orthodox Cathedral, Makkamkunnu, Mannaramala, Pathanamthitta, Kerala 689645",
         "END:VEVENT",
         "END:VCALENDAR",
@@ -539,7 +552,7 @@
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = "merwin-christoy-wedding.ics";
+      link.download = `${COUPLE_SLUG}-wedding.ics`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
