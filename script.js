@@ -583,4 +583,47 @@
       }, 2500);
     });
   });
+
+  /* ------------------------------------------------------------
+     Couple Polaroid Crossfade Slideshow
+     ------------------------------------------------------------ */
+  const slideshowBoxes = document.querySelectorAll(".couple-photo-box[data-slideshow]");
+  slideshowBoxes.forEach((box) => {
+    const slides = Array.from(box.querySelectorAll(".couple-photo--slide"));
+    if (slides.length < 2) return;
+
+    const frame = box.closest(".couple-frame");
+    const dots = frame ? Array.from(frame.querySelectorAll(".couple-dot")) : [];
+    let current = 0;
+
+    function showSlide(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((img, idx) => {
+        img.classList.toggle("is-active", idx === current);
+      });
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle("is-active", idx === current);
+      });
+    }
+
+    let timer = window.setInterval(() => showSlide(current + 1), 3800);
+
+    function resetTimer() {
+      window.clearInterval(timer);
+      timer = window.setInterval(() => showSlide(current + 1), 3800);
+    }
+
+    box.addEventListener("click", () => {
+      showSlide(current + 1);
+      resetTimer();
+    });
+
+    dots.forEach((dot, idx) => {
+      dot.addEventListener("click", (e) => {
+        e.stopPropagation();
+        showSlide(idx);
+        resetTimer();
+      });
+    });
+  });
 })();
