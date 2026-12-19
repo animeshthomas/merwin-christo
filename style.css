@@ -1022,6 +1022,17 @@ body.locked {
   }
 }
 
+.couple-gallery-strip {
+  max-width: 420px;
+  margin: 0 auto 4rem;
+  display: flex;
+  justify-content: center;
+}
+
+.couple-frame--tilt-right {
+  transform: rotate(2deg);
+}
+
 /* ============================================================
    Section 7: RSVP & Wishes Form
    ============================================================ */
